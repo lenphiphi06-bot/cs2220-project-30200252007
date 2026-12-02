@@ -1,4 +1,0 @@
-method,phase,root_Z,iterations
-Bisection,Liquid,0.082,15
-Newton-Raphson,Vapor,0.891,5
-Secant,Liquid,0.082,8
