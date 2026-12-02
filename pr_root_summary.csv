@@ -1,0 +1,3 @@
+condition,multiple_roots,ideal_gas_deviation
+Subcritical,True,High
+Supercritical,False,Moderate

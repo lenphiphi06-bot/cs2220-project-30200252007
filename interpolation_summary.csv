@@ -1,0 +1,4 @@
+method,nodes,order,max_error
+Lagrange,Uniform,4,0.05
+Lagrange,Chebyshev,8,0.002
+Newton,Chebyshev,12,5e-05
