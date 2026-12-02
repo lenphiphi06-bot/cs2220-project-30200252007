@@ -1,6 +1,4 @@
-
 import numpy as np
-
 
 def lagrange_interpolation(x_data, y_data, x):
     x_data = np.asarray(x_data, dtype=float)
@@ -26,9 +24,7 @@ def lagrange_interpolation(x_data, y_data, x):
                 term *= (x - x_data[j]) / (x_data[i] - x_data[j])
 
         result += term
-
     return result
-
 
 def newton_divided_differences(x_data, y_data):
     x_data = np.asarray(x_data, dtype=float)
@@ -53,7 +49,6 @@ def newton_divided_differences(x_data, y_data):
 
     return coefficients
 
-
 def newton_interpolation(x_data, coefficients, x):
     x_data = np.asarray(x_data, dtype=float)
     coefficients = np.asarray(coefficients, dtype=float)
@@ -63,10 +58,8 @@ def newton_interpolation(x_data, coefficients, x):
 
     if len(x_data) != len(coefficients):
         raise ValueError("Data and coefficients must have the same length.")
-
     result = coefficients[-1]
 
     for i in range(len(coefficients) - 2, -1, -1):
         result = coefficients[i] + (x - x_data[i]) * result
-
     return result
