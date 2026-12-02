@@ -79,8 +79,7 @@ def jacobi_method(A, b, x0=None, tol=1e-10, max_iter=10000):
         x = x_new
     raise RuntimeError("Jacobi method did not converge.")
 
-def gauss_seidel_method(A, b, x0=None, omega=1.0,
-                        tol=1e-10, max_iter=10000):
+def gauss_seidel_method(A, b, x0=None, omega=1.0, tol=1e-10, max_iter=10000):
     A = np.array(A, dtype=float)
     b = np.array(b, dtype=float)
     n = len(b)
