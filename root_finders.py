@@ -16,9 +16,7 @@ def bisection_method(
     fb = f(b)
 
     if fa * fb > 0:
-        raise ValueError(
-            "The function must have opposite signs at a and b."
-        )
+        raise ValueError("The function must have opposite signs at a and b.")
 
     for iteration in range(1, max_iter + 1):
         c = (a + b) / 2
@@ -48,14 +46,10 @@ def secant_method(f, x0, x1, tol=1e-10, max_iter=10000):
 
         if np.isclose(denominator, 0.0):
             raise ValueError("Secant denominator is zero.")
-
         x2 = x1 - f1 * (x1 - x0) / denominator
-
         if abs(x2 - x1) < tol or abs(f(x2)) < tol:
             return x2, iteration
-
         x0, x1 = x1, x2
-
     raise RuntimeError("Secant method did not converge.")
 
 
@@ -68,12 +62,8 @@ def newton_raphson_method(f, df, x0, tol=1e-10, max_iter=10000):
 
         if np.isclose(dfx, 0.0):
             raise ValueError("Derivative is zero.")
-
         x_new = x - fx / dfx
-
         if abs(x_new - x) < tol or abs(f(x_new)) < tol:
             return x_new, iteration
-
         x = x_new
-
     raise RuntimeError("Newton-Raphson method did not converge.")
