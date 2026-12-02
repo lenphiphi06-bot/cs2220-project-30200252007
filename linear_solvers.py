@@ -1,9 +1,13 @@
+
 import numpy as np
+
 
 def gaussian_elimination(A, b):
     A = np.array(A, dtype=float).copy()
     b = np.array(b, dtype=float).copy()
+
     n = len(b)
+
     if A.shape != (n, n):
         raise ValueError("A must be a square matrix.")
 
@@ -32,9 +36,12 @@ def gaussian_elimination(A, b):
 
     return x
 
+
 def lu_decomposition(A):
     A = np.array(A, dtype=float)
+
     n = A.shape[0]
+
     if A.shape != (n, n):
         raise ValueError("A must be a square matrix.")
 
@@ -53,10 +60,13 @@ def lu_decomposition(A):
 
     return L, U
 
+
 def jacobi_method(A, b, x0=None, tol=1e-10, max_iter=10000):
     A = np.array(A, dtype=float)
     b = np.array(b, dtype=float)
+
     n = len(b)
+
     if A.shape != (n, n):
         raise ValueError("A must be a square matrix.")
 
@@ -76,13 +86,19 @@ def jacobi_method(A, b, x0=None, tol=1e-10, max_iter=10000):
 
         if np.linalg.norm(x_new - x, ord=np.inf) < tol:
             return x_new, iteration
+
         x = x_new
+
     raise RuntimeError("Jacobi method did not converge.")
 
-def gauss_seidel_method(A, b, x0=None, omega=1.0, tol=1e-10, max_iter=10000):
+
+def gauss_seidel_method(A, b, x0=None, omega=1.0,
+                        tol=1e-10, max_iter=10000):
     A = np.array(A, dtype=float)
     b = np.array(b, dtype=float)
+
     n = len(b)
+
     if A.shape != (n, n):
         raise ValueError("A must be a square matrix.")
 
@@ -111,4 +127,5 @@ def gauss_seidel_method(A, b, x0=None, omega=1.0, tol=1e-10, max_iter=10000):
 
         if np.linalg.norm(x - x_old, ord=np.inf) < tol:
             return x, iteration
+
     raise RuntimeError("Gauss-Seidel/SOR method did not converge.")
