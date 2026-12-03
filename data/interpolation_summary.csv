@@ -1,0 +1,13 @@
+Method,Nodes,Order,Max_Error
+Lagrange,Uniform,4,1.9473445342879647e-05
+Newton,Uniform,4,1.947344534286577e-05
+Lagrange,Chebyshev,4,1.3262605675939954e-05
+Newton,Chebyshev,4,1.3262605675967709e-05
+Lagrange,Uniform,8,1.649245742751937e-08
+Newton,Uniform,8,1.6492457524663884e-08
+Lagrange,Chebyshev,8,5.626285409787712e-09
+Newton,Chebyshev,8,5.626285382032137e-09
+Lagrange,Uniform,12,5.499808941600293e-12
+Newton,Uniform,12,5.4981783015328745e-12
+Lagrange,Chebyshev,12,5.424827254074671e-13
+Newton,Chebyshev,12,5.424272142562359e-13
