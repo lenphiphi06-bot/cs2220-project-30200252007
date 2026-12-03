@@ -1,0 +1,6 @@
+Method,Iterations,Residual
+Gaussian Elimination,1,3.9837048437826065e-15
+LU Decomposition,1,3.9759564126688276e-15
+Jacobi,35,1.0417434440240515e-09
+Gauss-Seidel,3,2.16844200916135e-19
+SOR,32,9.387900785022873e-10
