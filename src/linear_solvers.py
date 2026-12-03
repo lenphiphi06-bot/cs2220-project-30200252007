@@ -1,26 +1,19 @@
-
 import numpy as np
-
 
 def gaussian_elimination(A, b):
     A = np.array(A, dtype=float).copy()
     b = np.array(b, dtype=float).copy()
-
     n = len(b)
-
     if A.shape != (n, n):
         raise ValueError("A must be a square matrix.")
 
     # Forward elimination with partial pivoting
     for i in range(n):
         pivot_row = i + np.argmax(np.abs(A[i:, i]))
-
         if np.isclose(A[pivot_row, i], 0.0):
             raise ValueError("Matrix is singular.")
-
         A[[i, pivot_row]] = A[[pivot_row, i]]
         b[[i, pivot_row]] = b[[pivot_row, i]]
-
         for j in range(i + 1, n):
             factor = A[j, i] / A[i, i]
             A[j, i:] -= factor * A[i, i:]
@@ -28,45 +21,30 @@ def gaussian_elimination(A, b):
 
     # Back substitution
     x = np.zeros(n)
-
     for i in range(n - 1, -1, -1):
-        x[i] = (
-            b[i] - np.dot(A[i, i + 1:], x[i + 1:])
-        ) / A[i, i]
-
+        x[i] = (b[i] - np.dot(A[i, i + 1:], x[i + 1:])) / A[i, i]
     return x
-
 
 def lu_decomposition(A):
     A = np.array(A, dtype=float)
-
     n = A.shape[0]
-
     if A.shape != (n, n):
         raise ValueError("A must be a square matrix.")
-
     L = np.eye(n)
     U = A.copy()
-
     for i in range(n):
         if np.isclose(U[i, i], 0.0):
             raise ValueError("Zero pivot encountered.")
-
         for j in range(i + 1, n):
             factor = U[j, i] / U[i, i]
-
             L[j, i] = factor
             U[j, i:] -= factor * U[i, i:]
-
     return L, U
-
 
 def jacobi_method(A, b, x0=None, tol=1e-10, max_iter=10000):
     A = np.array(A, dtype=float)
     b = np.array(b, dtype=float)
-
     n = len(b)
-
     if A.shape != (n, n):
         raise ValueError("A must be a square matrix.")
 
@@ -80,25 +58,18 @@ def jacobi_method(A, b, x0=None, tol=1e-10, max_iter=10000):
 
     D = np.diag(A)
     R = A - np.diagflat(D)
-
     for iteration in range(1, max_iter + 1):
         x_new = (b - np.dot(R, x)) / D
 
         if np.linalg.norm(x_new - x, ord=np.inf) < tol:
             return x_new, iteration
-
         x = x_new
-
     raise RuntimeError("Jacobi method did not converge.")
 
-
-def gauss_seidel_method(A, b, x0=None, omega=1.0,
-                        tol=1e-10, max_iter=10000):
+def gauss_seidel_method(A, b, x0=None, omega=1.0, tol=1e-10, max_iter=10000):
     A = np.array(A, dtype=float)
     b = np.array(b, dtype=float)
-
     n = len(b)
-
     if A.shape != (n, n):
         raise ValueError("A must be a square matrix.")
 
@@ -115,17 +86,11 @@ def gauss_seidel_method(A, b, x0=None, omega=1.0,
 
     for iteration in range(1, max_iter + 1):
         x_old = x.copy()
-
         for i in range(n):
-            sigma = np.dot(A[i, :i], x[:i]) + np.dot(
-                A[i, i + 1:], x_old[i + 1:]
-            )
-
+            sigma = np.dot(A[i, :i], x[:i]) + np.dot(A[i, i + 1:], x_old[i + 1:])
             x_gs = (b[i] - sigma) / A[i, i]
-
             x[i] = (1 - omega) * x_old[i] + omega * x_gs
 
         if np.linalg.norm(x - x_old, ord=np.inf) < tol:
             return x, iteration
-
     raise RuntimeError("Gauss-Seidel/SOR method did not converge.")
