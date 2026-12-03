@@ -10,14 +10,23 @@ This project focuses on implementing numerical methods and applying them to engi
 Python is used for the implementation and analysis. The project also includes a chemical reactor model and calculations related to thermodynamic properties.
 
 ## 2. Project structure
+```text
 cs2220-project-30200252007/
-├── README.md
-├── requirements.txt
+├── README.md         
+├── requirements.txt              
 ├── src/
+│   ├── model.py                   
+│   ├── linear_solvers.py        
+│   ├── root_finders.py          
+│   ├── interpolation.py         
+│   └── differentiation.py       
 ├── notebooks/
-├── data/
-├── figures/
+│   └── main_analysis.ipynb      
+├── data/                        
+├── figures/                     
 └── report/
+    └── 10_30200252007_Le_Nguyen_Phi_Phi_Final_Report.docx 
+```
 The `src/` folder contains the implementations of the numerical methods. The main analysis is in `notebooks/main_analysis.ipynb`. The `data/` and `figures/` folders store the generated results, while the `report/` folder contains the final report.
 
 ## 3. Installation
@@ -39,19 +48,19 @@ The figures below show selected results from the numerical analysis
 ![CSTR Concentrations](figures/figure1_cstr_concentrations.png)
 
 ### Figure 2. Iterative convergence
-![Iterative Convergence](figures/figure2_iterative_convergence.png)
+![Iterative Solver Convergence](figures/figure2_linear_solver_convergence.png)
 
 ### Figure 3. Peng–Robinson isotherms
-![Peng–Robinson Isotherms](figures/figure3_pr_isotherms.png)
+![Peng-Robinson Isotherms](figures/figure3_peng_robinson_isotherms.png)
 
 ### Figure 4. Butane Vapor pressure interpolation
-![Butane Vapor Pressure Interpolation](figures/figure4_psat_interpolation.png)
+![Vapor Pressure Interpolation](figures/figure4_vapor_pressure_interpolation.png)
 
 ### Figure 5. Finite difference error
 ![Finite Difference Error](figures/figure5_finite_difference_error.png)
 
 ### Figure 6. Taylor series expansion
-![Taylor Series Expansion](figures/figure6_taylor_expansion.png)
+![Compressibility Factor Taylor Expansion](figures/figure6_compressibility_taylor.png)
 
 ## 7. Final report
 The final report presents the mathematical models, numerical methods, implementation, and results of the project.
