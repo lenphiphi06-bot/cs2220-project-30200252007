@@ -2,7 +2,7 @@
 # Final Project
 
 **Student:** Le Nguyen Phi Phi  
-**Student ID:** 1716229  
+**Student ID:** 30200252007  
 **Course:** TROY-CS 2220 A – Numerical Methods in Computing
 
 ## 1. Project overview
